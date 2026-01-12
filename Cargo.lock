@@ -2224,7 +2224,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
 dependencies = [
  "libc",
- "windows-sys 0.59.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -2871,7 +2871,7 @@ dependencies = [
  "libc",
  "percent-encoding",
  "pin-project-lite",
- "socket2 0.6.1",
+ "socket2 0.5.10",
  "system-configuration",
  "tokio",
  "tower-service",
@@ -4142,7 +4142,9 @@ dependencies = [
  "log",
  "r2d2",
  "reqwest",
+ "seismic-alloy-network",
  "seismic-alloy-provider",
+ "seismic-alloy-rpc-types",
  "serde",
  "serde_json",
  "thiserror 2.0.17",
@@ -4485,7 +4487,7 @@ dependencies = [
  "errno",
  "libc",
  "linux-raw-sys",
- "windows-sys 0.59.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -4782,7 +4784,7 @@ dependencies = [
 [[package]]
 name = "seismic-alloy-consensus"
 version = "0.0.1"
-source = "git+https://github.com/SeismicSystems/seismic-alloy.git?branch=audit-seismic-tx#5a77536ba42f0b956e5981c65f4008a58120cf17"
+source = "git+https://github.com/SeismicSystems/seismic-alloy.git?branch=audit-seismic-tx#c149125cea24f249a828393dc1a9279b514993eb"
 dependencies = [
  "alloy-consensus",
  "alloy-dyn-abi",
@@ -4805,7 +4807,7 @@ dependencies = [
 [[package]]
 name = "seismic-alloy-network"
 version = "0.0.1"
-source = "git+https://github.com/SeismicSystems/seismic-alloy.git?branch=audit-seismic-tx#5a77536ba42f0b956e5981c65f4008a58120cf17"
+source = "git+https://github.com/SeismicSystems/seismic-alloy.git?branch=audit-seismic-tx#c149125cea24f249a828393dc1a9279b514993eb"
 dependencies = [
  "alloy-consensus",
  "alloy-eip7702",
@@ -4832,7 +4834,7 @@ dependencies = [
 [[package]]
 name = "seismic-alloy-provider"
 version = "0.0.1"
-source = "git+https://github.com/SeismicSystems/seismic-alloy.git?branch=audit-seismic-tx#5a77536ba42f0b956e5981c65f4008a58120cf17"
+source = "git+https://github.com/SeismicSystems/seismic-alloy.git?branch=audit-seismic-tx#c149125cea24f249a828393dc1a9279b514993eb"
 dependencies = [
  "alloy-network",
  "alloy-primitives",
@@ -4851,7 +4853,7 @@ dependencies = [
 [[package]]
 name = "seismic-alloy-rpc-types"
 version = "0.0.1"
-source = "git+https://github.com/SeismicSystems/seismic-alloy.git?branch=audit-seismic-tx#5a77536ba42f0b956e5981c65f4008a58120cf17"
+source = "git+https://github.com/SeismicSystems/seismic-alloy.git?branch=audit-seismic-tx#c149125cea24f249a828393dc1a9279b514993eb"
 dependencies = [
  "alloy-consensus",
  "alloy-eips",
@@ -5350,7 +5352,7 @@ dependencies = [
  "getrandom 0.3.4",
  "once_cell",
  "rustix",
- "windows-sys 0.59.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -6084,7 +6086,7 @@ version = "0.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
 dependencies = [
- "windows-sys 0.59.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]

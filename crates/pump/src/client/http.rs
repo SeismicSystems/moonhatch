@@ -1,13 +1,13 @@
-use alloy_network::EthereumWallet;
 use alloy_primitives::{hex::FromHex, Address, FixedBytes, B256};
-use alloy_provider::{
-    network::TransactionBuilder, Provider, SeismicSignedProvider, SeismicUnsignedProvider,
-};
+use alloy_provider::{network::TransactionBuilder, Provider};
 use alloy_rpc_types_eth::{Header, TransactionInput, TransactionRequest};
 use alloy_signer_local::LocalSigner;
 use alloy_sol_types::{sol_data::Bool, SolType};
 use alloy_transport::TransportError;
 use reqwest::Url;
+use seismic_alloy_network::{wallet::SeismicWallet, Seismic};
+use seismic_alloy_provider::{SeismicSignedProvider, SeismicUnsignedProvider};
+use seismic_alloy_rpc_types::SeismicTransactionRequest;
 use std::str::FromStr;
 
 use crate::{
@@ -29,16 +29,17 @@ pub fn build_tx(to: &Address, calldata: Vec<u8>) -> TransactionRequest {
 #[derive(Debug)]
 pub struct PumpClient {
     pub chain_id: u64,
-    provider: SeismicUnsignedProvider,
+    provider: SeismicUnsignedProvider<Seismic>,
+    rpc_url: Url,
     signer_address: Address,
-    wallet: EthereumWallet,
+    wallet: SeismicWallet<Seismic>,
     pub ca: ContractAddresses,
 }
 
 impl PumpClient {
     pub async fn new(rpc_url: &str) -> Result<PumpClient, PumpError> {
         let rpc_url = Url::from_str(rpc_url).expect("Missing RPC_URL in .env");
-        let provider = SeismicUnsignedProvider::new(rpc_url.clone());
+        let provider = SeismicUnsignedProvider::new_http(rpc_url.clone());
 
         let chain_id = provider.get_chain_id().await?;
 
@@ -47,10 +48,11 @@ impl PumpClient {
         let pk_bytes = B256::from_hex(private_key).unwrap();
         let signer = LocalSigner::from_bytes(&pk_bytes).expect("invalid signer");
         let signer_address = signer.address();
-        let wallet = EthereumWallet::new(signer);
+        let wallet = SeismicWallet::new(signer);
 
         Ok(PumpClient {
             provider,
+            rpc_url,
             signer_address,
             wallet,
             ca: ContractAddresses::new(chain_id),
@@ -64,17 +66,17 @@ impl PumpClient {
     }
 
     pub async fn get_coin(&self, coin_id: u32) -> Result<SolidityCoin, PumpError> {
-        let tx = build_tx(&self.ca.pump, get_coin_calldata(coin_id));
-        let bytes = self.provider.call(&tx).await.map_err(|_e| PumpError::CoinNotFound(coin_id))?;
+        let tx: SeismicTransactionRequest = build_tx(&self.ca.pump, get_coin_calldata(coin_id)).into();
+        let bytes = self.provider.call(tx).await.map_err(|_e| PumpError::CoinNotFound(coin_id))?;
         let coin =
-            SolidityCoin::abi_decode(&bytes, true).map_err(|_| PumpError::FailedToDecodeAbi)?;
+            SolidityCoin::abi_decode(&bytes).map_err(|_| PumpError::FailedToDecodeAbi)?;
         Ok(coin)
     }
 
     pub async fn get_graduated(&self, coin_id: u32) -> Result<bool, PumpError> {
-        let tx = build_tx(&self.ca.pump, get_graduated_calldata(coin_id));
-        let bytes = self.provider.call(&tx).await.map_err(|_e| PumpError::CoinNotFound(coin_id))?;
-        let graduated = Bool::abi_decode(&bytes, true).map_err(|_| PumpError::FailedToDecodeAbi)?;
+        let tx: SeismicTransactionRequest = build_tx(&self.ca.pump, get_graduated_calldata(coin_id)).into();
+        let bytes = self.provider.call(tx).await.map_err(|_e| PumpError::CoinNotFound(coin_id))?;
+        let graduated = Bool::abi_decode(&bytes).map_err(|_| PumpError::FailedToDecodeAbi)?;
         Ok(graduated)
     }
 
@@ -108,16 +110,15 @@ impl PumpClient {
 
     pub async fn deploy_graduated(&self, coin_id: u32) -> Result<FixedBytes<32>, TransportError> {
         let input = deploy_graduated_bytecode(coin_id);
-        let tx = TransactionRequest::default()
+        let tx: SeismicTransactionRequest = TransactionRequest::default()
             .to(self.ca.pump)
             .input(input.into())
-            .from(self.signer_address);
+            .from(self.signer_address)
+            .into();
         let pending_tx = {
             // drop provider so we don't constantly ask the node for block number
-            let provider = SeismicSignedProvider::new(
-                self.wallet.clone(),
-                Url::from_str(self.provider.client().transport().url()).unwrap(),
-            );
+            let provider: SeismicSignedProvider<Seismic> =
+                SeismicSignedProvider::new(self.wallet.clone(), self.rpc_url.clone()).await?;
             provider.send_transaction(tx).await?
         };
         Ok(pending_tx.tx_hash().clone())
@@ -126,10 +127,7 @@ impl PumpClient {
     pub async fn get_block_header(&self, block_number: u64) -> Result<Header, PumpError> {
         let block = self
             .provider
-            .get_block_by_number(
-                block_number.into(),
-                alloy_rpc_types_eth::BlockTransactionsKind::Hashes,
-            )
+            .get_block_by_number(block_number.into())
             .await?;
         match block {
             Some(block) => Ok(block.header),
