@@ -63,8 +63,8 @@ impl ContractAddresses {
     ) -> Result<Address, PumpError> {
         let tx = build_tx(to, calldata);
         let address_bytes = provider.call(&tx).await.map_err(|_e| PumpError::WethNotFound)?;
-        let address = SolAddress::abi_decode(&address_bytes, true)
-            .map_err(|_| PumpError::FailedToDecodeAbi)?;
+        let address =
+            SolAddress::abi_decode(&address_bytes).map_err(|_| PumpError::FailedToDecodeAbi)?;
         Ok(address)
     }
 }
