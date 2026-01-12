@@ -32,3 +32,5 @@ alloy-sol-types.workspace = true
 alloy-pubsub.workspace = true
 alloy-signer-local.workspace = true
 alloy-transport.workspace = true
+
+seismic-alloy-provider.workspace = true

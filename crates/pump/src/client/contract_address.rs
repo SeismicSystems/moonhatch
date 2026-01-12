@@ -1,6 +1,7 @@
 use alloy_primitives::Address;
-use alloy_provider::{Provider, SeismicUnsignedProvider};
+use alloy_provider::Provider;
 use alloy_sol_types::{sol_data::Address as SolAddress, SolCall, SolType};
+use seismic_alloy_provider::SeismicUnsignedProvider;
 use serde::Deserialize;
 use std::{fs, path::Path};
 
