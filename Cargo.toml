@@ -88,7 +88,7 @@ seismic-alloy-rpc-types = { git = "https://github.com/SeismicSystems/seismic-all
 seismic-alloy-network = { git = "https://github.com/SeismicSystems/seismic-alloy.git", branch = "audit-seismic-tx" }
 seismic-alloy-consensus = { git = "https://github.com/SeismicSystems/seismic-alloy.git", branch = "audit-seismic-tx" }
 seismic-alloy-provider = { git = "https://github.com/SeismicSystems/seismic-alloy.git", branch = "audit-seismic-tx" }
-seismic-enclave = { git = "https://github.com/SeismicSystems/seismic-enclave.git", branch = "audit-seismic-tx" }
+seismic-enclave = { git = "https://github.com/SeismicSystems/enclave.git", branch = "audit-seismic-tx" }
 
 [patch.crates-io]
 # seismic-alloy-core
