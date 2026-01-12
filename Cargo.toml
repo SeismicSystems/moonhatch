@@ -82,13 +82,11 @@ alloy-dyn-abi = { version = "1.3.1", default-features = false, features = [
     "seismic",
 ] }
 
-
 # seismic-alloy
 seismic-alloy-rpc-types = { git = "https://github.com/SeismicSystems/seismic-alloy.git", branch = "audit-seismic-tx" }
 seismic-alloy-network = { git = "https://github.com/SeismicSystems/seismic-alloy.git", branch = "audit-seismic-tx" }
 seismic-alloy-consensus = { git = "https://github.com/SeismicSystems/seismic-alloy.git", branch = "audit-seismic-tx" }
 seismic-alloy-provider = { git = "https://github.com/SeismicSystems/seismic-alloy.git", branch = "audit-seismic-tx" }
-seismic-enclave = { git = "https://github.com/SeismicSystems/seismic-enclave.git", branch = "audit-seismic-tx" }
 
 [patch.crates-io]
 # seismic-alloy-core
@@ -100,3 +98,5 @@ alloy-sol-macro-expander = { git = "https://github.com/SeismicSystems/seismic-al
 alloy-sol-macro-input = { git = "https://github.com/SeismicSystems/seismic-alloy-core.git", rev = "68313cb" }
 alloy-sol-types = { git = "https://github.com/SeismicSystems/seismic-alloy-core.git", rev = "68313cb" }
 alloy-sol-type-parser = { git = "https://github.com/SeismicSystems/seismic-alloy-core.git", rev = "68313cb" }
+
+seismic-enclave = { git = "https://github.com/SeismicSystems/enclave.git", branch = "audit-seismic-tx" }
