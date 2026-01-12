@@ -32,47 +32,31 @@ thiserror = "2.0.11"
 uuid = { version = "1.15.1", features = ["v4"] }
 
 # web3
-alloy-provider = { version = "=0.8.0", features = [
+alloy-provider = { version = "=1.1.0", features = [
     "reqwest",
     "ws",
     "trace-api",
 ] }
-alloy-dyn-abi = "0.8.0"
-alloy-network = "0.8.0"
-alloy-rpc-types-eth = "=0.8.0"
-alloy-primitives = "0.8"
-alloy-sol-types = "0.8"
-alloy-pubsub = "0.8"
-alloy-signer-local = "0.8"
-alloy-transport = "0.8"
+alloy-dyn-abi = "1.1.0"
+alloy-network = "1.1.0"
+alloy-rpc-types-eth = "=1.1.0"
+alloy-primitives = "1.1"
+alloy-sol-types = "1.1"
+alloy-pubsub = "1.1"
+alloy-signer-local = "1.1"
+alloy-transport = "1.1"
 
 [patch.crates-io]
 # seismic-alloy-core
-alloy-dyn-abi = { git = "https://github.com/SeismicSystems/seismic-alloy-core.git", rev = "5dc07cc" }
-alloy-json-abi = { git = "https://github.com/SeismicSystems/seismic-alloy-core.git", rev = "5dc07cc" }
-alloy-primitives = { git = "https://github.com/SeismicSystems/seismic-alloy-core.git", rev = "5dc07cc" }
-alloy-sol-macro = { git = "https://github.com/SeismicSystems/seismic-alloy-core.git", rev = "5dc07cc" }
-alloy-sol-macro-expander = { git = "https://github.com/SeismicSystems/seismic-alloy-core.git", rev = "5dc07cc" }
-alloy-sol-macro-input = { git = "https://github.com/SeismicSystems/seismic-alloy-core.git", rev = "5dc07cc" }
-alloy-sol-types = { git = "https://github.com/SeismicSystems/seismic-alloy-core.git", rev = "5dc07cc" }
-alloy-sol-type-parser = { git = "https://github.com/SeismicSystems/seismic-alloy-core.git", rev = "5dc07cc" }
+alloy-dyn-abi = { git = "https://github.com/SeismicSystems/seismic-alloy-core.git", rev = "68313cb" }
+alloy-json-abi = { git = "https://github.com/SeismicSystems/seismic-alloy-core.git", rev = "68313cb" }
+alloy-primitives = { git = "https://github.com/SeismicSystems/seismic-alloy-core.git", rev = "68313cb" }
+alloy-sol-macro = { git = "https://github.com/SeismicSystems/seismic-alloy-core.git", rev = "68313cb" }
+alloy-sol-macro-expander = { git = "https://github.com/SeismicSystems/seismic-alloy-core.git", rev = "68313cb" }
+alloy-sol-macro-input = { git = "https://github.com/SeismicSystems/seismic-alloy-core.git", rev = "68313cb" }
+alloy-sol-types = { git = "https://github.com/SeismicSystems/seismic-alloy-core.git", rev = "68313cb" }
+alloy-sol-type-parser = { git = "https://github.com/SeismicSystems/seismic-alloy-core.git", rev = "68313cb" }
 
 # seismic-alloy
-alloy-consensus = { git = "https://github.com/SeismicSystems/seismic-alloy.git", rev = "23845ba" }
-alloy-eips = { git = "https://github.com/SeismicSystems/seismic-alloy.git", rev = "23845ba" }
-alloy-json-rpc = { git = "https://github.com/SeismicSystems/seismic-alloy.git", rev = "23845ba" }
-alloy-network = { git = "https://github.com/SeismicSystems/seismic-alloy.git", rev = "23845ba" }
-alloy-provider = { git = "https://github.com/SeismicSystems/seismic-alloy.git", rev = "23845ba" }
-alloy-pubsub = { git = "https://github.com/SeismicSystems/seismic-alloy.git", rev = "23845ba" }
-alloy-rpc-client = { git = "https://github.com/SeismicSystems/seismic-alloy.git", rev = "23845ba" }
-alloy-rpc-types-trace = { git = "https://github.com/SeismicSystems/seismic-alloy.git", rev = "23845ba" }
-alloy-rpc-types-eth = { git = "https://github.com/SeismicSystems/seismic-alloy.git", rev = "23845ba" }
-alloy-serde = { git = "https://github.com/SeismicSystems/seismic-alloy.git", rev = "23845ba" }
-alloy-signer = { git = "https://github.com/SeismicSystems/seismic-alloy.git", rev = "23845ba" }
-alloy-signer-local = { git = "https://github.com/SeismicSystems/seismic-alloy.git", rev = "23845ba" }
-alloy-transport = { git = "https://github.com/SeismicSystems/seismic-alloy.git", rev = "23845ba" }
-alloy-transport-http = { git = "https://github.com/SeismicSystems/seismic-alloy.git", rev = "23845ba" }
-alloy-transport-ws = { git = "https://github.com/SeismicSystems/seismic-alloy.git", rev = "23845ba" }
-alloy-network-primitives = { git = "https://github.com/SeismicSystems/seismic-alloy.git", rev = "23845ba" }
-
-seismic-enclave = { git = "https://github.com/SeismicSystems/seismic-enclave.git", rev = "352164b" }
+seismic-alloy-consensus = { git = "https://github.com/SeismicSystems/seismic-alloy.git", branch = "audit-seismic-tx" }
+seismic-enclave = { git = "https://github.com/SeismicSystems/seismic-enclave.git", branch = "audit-seismic-tx" }
