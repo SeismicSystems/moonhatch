@@ -1,6 +1,9 @@
 use alloy_primitives::Address;
-use alloy_provider::{Provider, SeismicUnsignedProvider};
+use alloy_provider::Provider;
 use alloy_sol_types::{sol_data::Address as SolAddress, SolCall, SolType};
+use seismic_alloy_network::Seismic;
+use seismic_alloy_provider::SeismicUnsignedProvider;
+use seismic_alloy_rpc_types::SeismicTransactionRequest;
 use serde::Deserialize;
 use std::{fs, path::Path};
 
@@ -39,7 +42,7 @@ impl ContractAddresses {
 
     #[allow(dead_code)]
     async fn get_weth(
-        provider: &SeismicUnsignedProvider,
+        provider: &SeismicUnsignedProvider<Seismic>,
         router: &Address,
     ) -> Result<Address, PumpError> {
         let calldata = WETHCall {}.abi_encode();
@@ -48,7 +51,7 @@ impl ContractAddresses {
 
     #[allow(dead_code)]
     async fn get_factory(
-        provider: &SeismicUnsignedProvider,
+        provider: &SeismicUnsignedProvider<Seismic>,
         router: &Address,
     ) -> Result<Address, PumpError> {
         let calldata = factoryCall {}.abi_encode();
@@ -56,14 +59,14 @@ impl ContractAddresses {
     }
 
     pub async fn get_address(
-        provider: &SeismicUnsignedProvider,
+        provider: &SeismicUnsignedProvider<Seismic>,
         to: &Address,
         calldata: Vec<u8>,
     ) -> Result<Address, PumpError> {
-        let tx = build_tx(to, calldata);
-        let address_bytes = provider.call(&tx).await.map_err(|_e| PumpError::WethNotFound)?;
-        let address = SolAddress::abi_decode(&address_bytes, true)
-            .map_err(|_| PumpError::FailedToDecodeAbi)?;
+        let tx: SeismicTransactionRequest = build_tx(to, calldata).into();
+        let address_bytes = provider.call(tx).await.map_err(|_e| PumpError::WethNotFound)?;
+        let address =
+            SolAddress::abi_decode(&address_bytes).map_err(|_| PumpError::FailedToDecodeAbi)?;
         Ok(address)
     }
 }
